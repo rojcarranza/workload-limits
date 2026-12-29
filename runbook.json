@@ -1,0 +1,10 @@
+{
+  "id": "workload-limits",
+  "name": "Workload limits",
+  "description": "See CPU, memory and tasks on each of your computers, and set limits your first mate follows before it starts new work.",
+  "author": "rojcarranza",
+  "version": "1.0.0",
+  "firstmate": "guide.md",
+  "firstmateWhen": "before it starts, queues, places or moves a task, at each run of the automation that holds the limits, and when the person asks for limits on their computers.",
+  "panels": ["panel"]
+}

@@ -1,0 +1,87 @@
+/* Rings, marks and gauge rows follow leo1oel's Model usage (MIT, see LICENSE.txt). */
+.wl { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-4); padding-bottom: var(--space-2); color: var(--fg-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+.wl p { margin: 0; }
+.wl :is(button, .wl-gauge):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.wl-computer { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.wl-computer + .wl-computer { padding-top: var(--space-4); border-top: 1px solid var(--line-1); }
+.wl-head { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.wl-title { flex: 1 1 auto; display: flex; min-width: 0; white-space: pre; color: var(--fg-1); font-weight: var(--weight-medium); }
+.wl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.wl-seat { flex: none; color: var(--fg-2); font-weight: var(--weight-regular); }
+.wl-up { color: var(--fg-3); }
+
+.wl-button { min-height: 24px; padding: 0 var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-s); background: transparent; color: var(--fg-2); font-family: var(--font-ui); font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1; white-space: nowrap; cursor: pointer; }
+.wl-button:hover:not(:disabled) { background: var(--bg-3); color: var(--fg-1); }
+.wl-button:disabled { opacity: 0.4; cursor: default; }
+.wl-button[aria-pressed="true"], .wl-save { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+.wl-icon { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; color: var(--fg-1); }
+.wl-change { justify-self: end; }
+
+.wl-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2); row-gap: var(--space-3); align-items: center; }
+.wl-gauge { display: flex; align-items: center; gap: 7px; min-width: 0; border-radius: var(--radius-s); }
+.wl-ring { position: relative; flex: none; width: 30px; height: 30px; }
+.wl-ring svg { display: block; }
+.wl-ring-icon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--fg-2); }
+.wl-track { fill: none; stroke: var(--bg-3); }
+.wl-arc { fill: none; stroke: var(--accent); }
+.wl-arc[data-tone="idle"] { stroke: var(--idle); }
+.wl-arc[data-tone="over"] { stroke: var(--warn); }
+.wl-limit { stroke: var(--fg-1); stroke-width: 1.5; }
+
+.wl-words { display: flex; flex-direction: column; gap: 3px; min-width: 0; line-height: var(--leading-tight); white-space: nowrap; }
+.wl-line { display: flex; align-items: baseline; gap: var(--space-1); }
+.wl-label { font-size: var(--text-xs); text-transform: uppercase; color: var(--fg-3); }
+.wl-value { font-variant-numeric: tabular-nums; color: var(--fg-1); }
+.wl-value[data-tone="warn"] { color: var(--warn); }
+.wl-value[data-tone="unread"] { color: var(--fg-3); }
+.wl-detail { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: -0.02em; color: var(--fg-3); }
+
+.wl-note { font-size: var(--text-xs); color: var(--fg-3); overflow-wrap: anywhere; }
+.wl-note:empty { display: none; }
+.wl-note[data-tone="warn"], .wl-hold { color: var(--warn); }
+.wl-note[data-tone="danger"] { color: var(--danger); }
+.wl-hold { font-size: var(--text-xs); }
+.wl-limits { font-variant-numeric: tabular-nums; }
+.wl-kept { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+
+.wl-editor { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-2); border-radius: var(--radius-s); background: var(--bg-2); }
+.wl-step-row { display: grid; grid-template-columns: 52px 28px 44px 28px minmax(0, 1fr); align-items: center; gap: var(--space-1); }
+.wl-step { width: 28px; padding: 0; font-size: var(--text-base); }
+.wl-step-value { text-align: center; font-variant-numeric: tabular-nums; color: var(--fg-1); }
+.wl-step-end { justify-self: end; }
+.wl-editor-end { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+.wl-fold { align-self: flex-start; display: flex; align-items: center; gap: var(--space-2); padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--fg-2); font-family: var(--font-ui); font-size: var(--text-sm); text-align: start; cursor: pointer; }
+.wl-triangle { flex: none; border-inline-start: 5px solid var(--fg-3); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.wl-fold[aria-expanded="true"] .wl-triangle { transform: rotate(90deg); }
+.wl-lists { display: grid; gap: var(--space-2); }
+.wl-task { display: flex; align-items: baseline; gap: var(--space-2); width: 100%; min-width: 0; padding: 2px 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--fg-1); font-family: var(--font-ui); font-size: var(--text-sm); text-align: start; cursor: pointer; }
+.wl-task:hover { background: var(--bg-3); }
+.wl-dot { flex: none; align-self: center; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--idle); }
+.wl-dot[data-tone="running"] { background: var(--accent); }
+.wl-dot[data-tone="idle"] { background: var(--warn); }
+.wl-task-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-why { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); color: var(--fg-3); }
+.wl-why[data-tone="warn"] { flex: none; color: var(--warn); }
+
+/* A narrow rail keeps two gauges on a row. */
+@container (max-width: 275px) {
+  .wl-gauges { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-1); }
+  .wl-gauge { gap: 5px; }
+  .wl-detail { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+}
+
+@container (max-width: 225px) {
+  .wl-gauges { grid-template-columns: minmax(0, 1fr); }
+  .wl-change { justify-self: start; }
+}
+
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse) {
+  .wl-button { min-height: 34px; padding: 0 var(--space-3); }
+  .wl-icon, .wl-step { width: 34px; height: 34px; padding: 0; }
+  .wl-step-row { grid-template-columns: 56px 34px 48px 34px minmax(0, 1fr); }
+  .wl-task { min-height: 32px; align-items: center; }
+  .wl-fold { min-height: 32px; }
+}

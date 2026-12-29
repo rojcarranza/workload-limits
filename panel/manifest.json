@@ -1,0 +1,7 @@
+{
+  "title": "Workload limits",
+  "placement": { "x": "left", "y": "top" },
+  "order": 110,
+  "reads": ["computers.resources", "tasks.board", "automation.list"],
+  "actions": ["automation-edit"]
+}
